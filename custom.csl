@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" name-as-sort-order="all" sort-separator=" " demote-non-dropping-particle="never" initialize-with=" " initialize-with-hyphen="false" page-range-format="expanded" default-locale="zh-CN">
+  <info>
+    <title>GB/T 7714-2015 numeric custom</title>
+    <id>http://example.com/styles/gbt7714-custom</id>
+    <author>
+      <name>Your Name</name>
+    </author>
+  </info>
+
+  <!-- 作者宏 -->
+  <macro name="author">
+    <names variable="author">
+      <name>
+        <name-part name="family"/>
+        <name-part name="given" initialize-with="."/>
+      </name>
+    </names>
+  </macro>
+
+  <!-- 编辑者宏 -->
+  <macro name="editor-macro">
+    <group delimiter=", " prefix="In: " suffix="">
+      <names variable="editor">
+        <name>
+          <name-part name="family"/>
+          <name-part name="given" initialize-with="."/>
+        </name>
+        <label form="short" suffix="eds."/>
+      </names>
+    </group>
+  </macro>
+
+  <!-- 题名 -->
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+
+  <!-- 出版项 -->
+  <macro name="publisher">
+    <group delimiter=". ">
+      <text variable="container-title"/>
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+      <text variable="issued" form="numeric"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+
+  <!-- 参考文献格式 -->
+  <macro name="entry-layout">
+    <group delimiter=". ">
+      <text macro="author"/>
+      <text macro="title"/>
+      <text macro="editor-macro"/>
+      <text macro="publisher"/>
+    </group>
+  </macro>
+
+  <citation collapse="citation-number" after-collapse-delimiter=",">
+    <layout vertical-align="sup" delimiter="," prefix="[" suffix="]">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography entry-spacing="0">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <text macro="entry-layout"/>
+    </layout>
+  </bibliography>
+</style>
